@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Memento</title>
+<meta name="description" content="Memento films guided life-story interviews with parents and grandparents so families keep their voices, stories and photos for generations.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&family=Quicksand:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#111513);--alt:light-dark(#f4f6f4,#181e1b);--ink:light-dark(#1b1f1d,#eef1ee);--soft:light-dark(#55605a,#a9b4ad);
+--green:#bf4438;--green2:light-dark(#b23d32,#f0907f);--line:light-dark(#e2e7e3,#2a332e);--card:light-dark(#fff,#161b18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:600;line-height:1.08;margin:0 0 .45em;letter-spacing:-.01em}
+h2{font-size:clamp(34px,4.2vw,50px)}
+h3{font-size:26px}
+p{margin:0 0 1em}
+a{color:inherit}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.in{max-width:1200px;margin:0 auto}
+.band{padding-block:clamp(56px,8vw,112px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.alt{background:var(--alt)}
+.lead{font-size:18.5px;color:var(--soft);max-width:60ch}
+.kick{font-size:14px;font-weight:600;color:var(--green2);margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 28px;border-radius:6px;background:var(--green);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:16px;cursor:pointer;font-family:inherit}
+.btn:hover{filter:brightness(1.12)}
+.btn.light{background:#fff;color:#1b1f1d}
+.btn.line{background:transparent;color:#fff;box-shadow:inset 0 0 0 1.5px #ffffffb0}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,.nav a:focus-visible{outline:3px solid #f0907f;outline-offset:3px}
+
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding-block:12px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+header .in{display:flex;align-items:center;gap:24px}
+.logo{display:flex;align-items:center;gap:10px;font-family:Quicksand,"Varela Round",system-ui,sans-serif;font-weight:600;font-size:25px;text-decoration:none;margin-right:auto;line-height:1;letter-spacing:.01em}
+.logo svg{width:48px;height:33px;flex:none;border-radius:3px}
+.nav{display:flex;gap:26px;font-size:15px;font-weight:500}
+.nav a{text-decoration:none;color:var(--soft)}.nav a:hover{color:var(--ink)}
+header .btn{min-height:42px;padding:0 20px;font-size:15px}
+@media(max-width:880px){.nav{display:none}}
+
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:#1b1f1d}
+.hero>img{position:absolute;inset:0}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#140c0be6 0%,#140c0ba6 40%,#140c0b00 75%),linear-gradient(0deg,#140c0bb3,#140c0b00 45%)}
+.hero .in{position:relative;z-index:1;width:100%}
+.hero .txt{max-width:600px}
+.hero h1{font-size:clamp(44px,6vw,76px);margin-bottom:.3em}
+.hero p{font-size:19px;color:#e4ebe6;max-width:40ch}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+@media(max-width:700px){.hero::after{background:linear-gradient(0deg,#140c0bf2 0%,#140c0bb3 55%,#140c0b33 100%)}.hero{min-height:640px}.hero>img{object-position:62% center}}
+
+.gens .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:36px}
+.wall{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.ph{margin:0}
+.ph .fr{aspect-ratio:4/5;border-radius:4px;overflow:hidden;background:var(--line)}
+.ph figcaption{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-top:10px;color:var(--soft)}
+.ph figcaption b{color:var(--ink);font-weight:600}
+.wall .ph .fr,.ph.old .fr{box-shadow:0 0 0 8px var(--card),0 0 0 9px var(--line);margin:9px}
+.note{font-size:13px;color:var(--soft);margin-top:22px}
+@media(max-width:900px){.wall{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.story .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.story .pic{aspect-ratio:4/3;border-radius:4px;overflow:hidden}
+.tale p{font-size:17.5px}
+.tale blockquote{margin:0 0 24px;font-family:"Cormorant Garamond",serif;font-size:clamp(26px,2.8vw,34px);line-height:1.2;color:var(--green2);font-weight:600}
+.sig{display:grid;gap:2px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.sig span{font-size:14.5px;color:var(--soft)}
+@media(max-width:860px){.story .in{grid-template-columns:minmax(0,1fr)}}
+
+.quote{background:var(--green);color:#fff;text-align:center}
+.quote .in{max-width:880px}
+.quote p{font-family:"Cormorant Garamond",serif;font-size:clamp(30px,3.6vw,46px);line-height:1.18;margin:0;font-weight:500}
+.quote span{display:block;margin-top:18px;font-size:16px;color:#f7d9d4}
+
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:44px}
+.step{border-top:1px solid var(--line);padding-top:22px}
+.step b{display:block;font-family:"Cormorant Garamond",serif;font-size:48px;color:var(--green2);line-height:1;font-weight:600}
+.step h3{margin:12px 0 8px;font-size:24px}
+.step p{color:var(--soft);font-size:15.5px;margin:0}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.steps{grid-template-columns:minmax(0,1fr)}}
+
+.living .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,80px);align-items:center}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:end}
+.pair .ph:first-child .fr{aspect-ratio:4/5}
+.tl{display:grid;gap:18px;margin-top:28px;border-left:2px solid var(--green2);padding-left:24px}
+.tl div{position:relative}
+.tl div::before{content:"";position:absolute;left:-31px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--green2);box-shadow:0 0 0 4px var(--alt)}
+.tl b{display:block;font-size:15px}
+.tl span{color:var(--soft);font-size:15.5px}
+@media(max-width:860px){.living .in{grid-template-columns:minmax(0,1fr)}}
+
+.pk{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:44px}
+.p{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:30px;display:flex;flex-direction:column}
+.p.hi{border:2px solid var(--green2)}
+.p .tag{font-size:13px;font-weight:600;color:var(--green2);margin-bottom:6px;min-height:20px}
+.p .sub{color:var(--soft);margin-bottom:18px}
+.p ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:9px}
+.p li{padding-left:26px;position:relative;font-size:15.5px}
+.p li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--green2);border-bottom:2px solid var(--green2);transform:rotate(-45deg)}
+.p .for{margin-top:auto;font-size:14.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
+@media(max-width:900px){.pk{grid-template-columns:minmax(0,1fr)}}
+
+.found{position:relative;color:#fff;background:#1b1f1d}
+.found>img{position:absolute;inset:0}
+.found::after{content:"";position:absolute;inset:0;background:#140c0bc7}
+.found .in{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.found .lead{color:#eadcd9}
+.perks{margin:0;padding:0;list-style:none;display:grid;gap:12px;font-size:17px}
+.perks li{padding-left:30px;position:relative}
+.perks li::before{content:"";position:absolute;left:2px;top:8px;width:14px;height:8px;border-left:2px solid #f0907f;border-bottom:2px solid #f0907f;transform:rotate(-45deg)}
+@media(max-width:860px){.found .in{grid-template-columns:minmax(0,1fr)}}
+
+.faq .in{max-width:860px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;font-weight:500;font-size:17.5px;min-height:60px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;color:var(--green2);flex:none;font-weight:400}
+details[open] summary::after{content:"–"}
+details p{color:var(--soft);padding-right:32px}
+
+.join .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.join .pic{aspect-ratio:16/10;border-radius:4px;overflow:hidden;margin-top:28px}
+.signup{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(22px,3vw,36px);display:grid;gap:16px}
+label{font-size:14px;font-weight:500;display:grid;gap:6px}
+input,select{font:inherit;font-size:16px;min-height:50px;padding:10px 14px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+@media(max-width:480px){.row{grid-template-columns:minmax(0,1fr)}}
+#msg{font-size:15px;min-height:1.4em;margin:0}
+#msg.err{color:#b3261e}
+.done{text-align:center;padding:28px 8px}
+#owner{margin-top:24px;border:1px solid var(--line);border-radius:8px;padding:18px}
+#owner h3{font-size:22px}
+#owner ul{list-style:none;margin:0;padding:0;font-size:15px}
+#owner li{padding:8px 0;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 14px}
+#owner li span{color:var(--soft)}
+@media(max-width:860px){.join .in{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:#1a1211;color:#cbbdba;font-size:14px;padding-block:36px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));padding-bottom:calc(36px + env(safe-area-inset-bottom,0px))}
+footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:14px}
+footer .logo{color:#fff;font-size:24px;margin:0}
+.signup h3{font-size:28px}.signup p{color:var(--soft)}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="mark"><rect width="318" height="216" fill="#bf4438"/><g transform="translate(-12 -6)"><g stroke="#fff" stroke-width="7" stroke-linecap="square" fill="none"><path d="M60 40H258M60 40V164M80 188H282M282 188V60"/></g><g fill="#fff"><circle cx="272" cy="40" r="6"/><circle cx="60" cy="182" r="6"/><circle cx="170" cy="112" r="44"/></g></g></g></defs></svg>
+<header><div class="in">
+  <a class="logo" href="#top" aria-label="Memento home"><svg viewBox="0 0 318 216" aria-hidden="true"><use href="#mark"/></svg>memento</a>
+  <nav class="nav"><a href="#generations">Generations</a><a href="#story">Our story</a><a href="#how">How it works</a><a href="#packages">Packages</a><a href="#faq">FAQ</a></nav>
+  <a class="btn" href="#join">Join the list</a>
+</div></header>
+
+<section class="band hero" id="top">
+  <img src="img/hero.jpg" alt="A grandmother laughing as she tells a story in her living room, with a film camera in the foreground">
+  <div class="in"><div class="txt">
+    <h1>Every family has a story worth preserving</h1>
+    <p>Professionally filmed life-story interviews that keep the voices, memories and wisdom of the people you love, for every generation that follows.</p>
+    <div class="cta"><a class="btn light" href="#join">Join the interest list</a><a class="btn line" href="#story">Read our story</a></div>
+  </div></div>
+</section>
+
+<section class="band gens" id="generations"><div class="in">
+  <div class="head">
+    <div><div class="kick">Then and now</div><h2>The faces behind your family's story</h2></div>
+    <p class="lead">Old photographs show who they were. A Memento film lets the next generation hear them tell it.</p>
+  </div>
+  <div class="wall" id="wall"></div>
+  <p class="note">Images shown are illustrative.</p>
+</div></section>
+
+<section class="band story alt" id="story"><div class="in">
+  <div class="pic"><img src="img/hands.jpg" alt="A mother and daughter's hands holding a stack of old black-and-white family photographs"></div>
+  <div class="tale">
+    <div class="kick">Why I started Memento</div>
+    <h2>I created Memento because I waited too long</h2>
+    <p>In 2018 I had an idea. I wanted to sit down with my grandmother, Min, set up a camera and record her stories: her childhood, our family, and the lessons she carried her whole life.</p>
+    <p>I kept telling myself I'd do it soon. Then work got busy, and one thing after another pushed that conversation further away. Then COVID hit. Min was hospitalized, and because of the restrictions I couldn't visit her. The conversation I always thought I'd have was gone, and with it, stories only she could tell.</p>
+    <p>So many families believe there will always be another holiday, another birthday, another chance to ask. Memento exists so yours doesn't have to carry that same regret.</p>
+    <p class="sig"><b>Ian Mayta</b><span>Founder · Filmmaker and Film &amp; Media educator</span></p>
+  </div>
+</div></section>
+
+<section class="band quote"><div class="in">
+  <p>One day, their voice will be a memory. Their laugh, their advice, the way they tell a story.</p>
+  <span>Memento preserves those moments while they can still be recorded.</span>
+</div></section>
+
+<section class="band" id="how"><div class="in">
+  <div class="kick">How it works</div>
+  <h2>We handle everything but the memories</h2>
+  <p class="lead">You bring the people you love. We bring the questions, the cameras, the lighting and the edit.</p>
+  <div class="steps">
+    <div class="step"><b>1</b><h3>Consultation</h3><p>We learn who you want to honor, what matters to your family and the stories you most want to hear.</p></div>
+    <div class="step"><b>2</b><h3>Preparation</h3><p>We build a guided set of questions with you, from childhood and family roots to life lessons.</p></div>
+    <div class="step"><b>3</b><h3>The interview</h3><p>A relaxed 2 to 3 hour conversation at home, filmed with professional cameras, sound and lighting.</p></div>
+    <div class="step"><b>4</b><h3>Your legacy film</h3><p>We edit the conversation, weave in family photographs and deliver a film to keep for generations.</p></div>
+  </div>
+</div></section>
+
+<section class="band living alt"><div class="in">
+  <div class="pair">
+    <figure class="ph old"><div class="fr"><img src="img/family1940s.jpg" alt="A 1940s sepia family portrait of parents and three children"></div></figure>
+    <figure class="ph"><div class="fr"><img src="img/grandfather.jpg" alt="A grandfather and his granddaughter looking through an old photo album"></div></figure>
+  </div>
+  <div>
+    <div class="kick">A living legacy</div>
+    <h2>Not a one-time video. A story that keeps growing.</h2>
+    <p class="lead">Lives keep unfolding. Every 5 to 8 years, families can return for an update session, for a small fee, and we add it to the same film as a new chapter.</p>
+    <div class="tl">
+      <div><b>The first film</b><span>Their life story, in their own voice</span></div>
+      <div><b>5 to 8 years later</b><span>New milestones, grandchildren and reflections</span></div>
+      <div><b>Every chapter after</b><span>Messages for the generations still to come</span></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" id="packages"><div class="in">
+  <div class="kick">Packages</div>
+  <h2>Choose how you'd like to preserve their story</h2>
+  <p class="lead">Every package includes a consultation, guided questions, professional filming and a finished film your family owns.</p>
+  <div class="pk" id="pk"></div>
+  <p class="note">Founder's pricing will be shared first with families on the interest list.</p>
+</div></section>
+
+<section class="band found" id="founding">
+  <img src="img/porch.jpg" alt="" aria-hidden="true">
+  <div class="in">
+    <div>
+      <div class="kick" style="color:#f0907f">Founding families</div>
+      <h2>Be one of the first families we film</h2>
+      <p class="lead">We're inviting a small number of families to help shape the very first Memento experiences.</p>
+      <a class="btn light" href="#join">Reserve my spot</a>
+    </div>
+    <ul class="perks">
+      <li>Early access before bookings open to everyone</li>
+      <li>Founder's pricing</li>
+      <li>A voice in shaping the interview experience</li>
+      <li>Exclusive updates as Memento grows</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band faq alt" id="faq"><div class="in">
+  <div class="kick">FAQ</div>
+  <h2>Questions families ask</h2>
+  <div id="qa"></div>
+</div></section>
+
+<section class="band join" id="join"><div class="in">
+  <div>
+    <div class="kick">Interest list</div>
+    <h2>Don't wait for someday</h2>
+    <p class="lead">Join the list to hear first when bookings open, get founder's pricing and see our first films.</p>
+    <div class="pic"><img style="object-position:center 30%" src="img/porch.jpg" alt="A woman embracing her elderly mother on a sunny front porch"></div>
+  </div>
+  <div class="signup">
+    <h3>Join the Memento interest list</h3>
+    <p>It takes less than a minute: your name, email and who you'd like to interview.</p>
+    <a class="btn" id="signup" href="GOOGLE_FORM_URL" target="_blank" rel="noopener">Join the interest list</a>
+  </div>
+</div></section>
+
+<footer><div class="in"><span class="logo"><svg viewBox="0 0 318 216" aria-hidden="true"><use href="#mark"/></svg>memento</span><span>Filmed family legacies · California · © 2026</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+const wall=[
+ {s:"img/family1940s.jpg",a:"A 1940s sepia studio portrait of a family with three children",y:"1940s",t:"Family portrait",old:1},
+ {s:"img/wedding1950s.jpg",a:"A 1950s black-and-white wedding photo of a young couple outside a church",y:"1950s",t:"Their wedding day",old:1},
+ {s:"img/dad1970s.jpg",a:"A faded 1970s color snapshot of a father carrying his toddler on his shoulders",y:"1970s",t:"Backyard summers",old:1},
+ {s:"img/grandfather.jpg",a:"A grandfather and granddaughter smiling over an old photo album",y:"Today",t:"Passing it on"}
+];
+document.getElementById('wall').innerHTML=wall.map(p=>`<figure class="ph${p.old?' old':''}"><div class="fr"><img src="${p.s}" alt="${p.a}" loading="lazy"></div><figcaption><b>${p.t}</b><span>${p.y}</span></figcaption></figure>`).join('');
+
+const pk=[
+ {n:"Legacy Session",g:"",d:"One loved one, one guided conversation.",i:["Pre-interview consultation","2–3 hour professionally guided interview","Edited legacy film","Full raw footage and digital archive"],f:"Best for a first recording of a parent or grandparent."},
+ {n:"Family Legacy Collection",g:"Most complete",d:"Several voices, one family story.",i:["Multiple family members interviewed","Family photos restored and woven in","Voice recordings and messages for the future","Printed keepsake"],f:"Best for couples, siblings or several generations.",hi:1},
+ {n:"Generational Story",g:"",d:"A documentary of a life.",i:["Multi-session, documentary-style filming","Archival photos and home video","Cinematic edit with music and titles","Family timeline and story archive"],f:"Best for milestone birthdays and anniversaries."}
+];
+document.getElementById('pk').innerHTML=pk.map(p=>`<div class="p${p.hi?' hi':''}"><div class="tag">${p.g}</div><h3>${p.n}</h3><div class="sub">${p.d}</div><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul><div class="for">${p.f}</div></div>`).join('');
+
+const qa=[
+ ["How long is the interview?","About 2 to 3 hours, with breaks whenever your loved one needs them."],
+ ["Do we need to prepare anything?","No. We guide you through everything, starting with a consultation where we learn about your family and the stories you most want to hear."],
+ ["Where does the interview happen?","Wherever your loved one feels most at ease. We bring professional lighting and sound to their home, and travel options are available."],
+ ["Can multiple family members take part?","Absolutely. Family can sit in, ask a question of their own, or be interviewed together."],
+ ["Will we receive the raw footage?","Yes. You receive the edited film and the full interview footage to keep and share."],
+ ["What is an update session?","Every 5 to 8 years you can return for a new conversation, for a small fee, and we add it as a new chapter to your family's legacy."],
+ ["Do you also film events?","Yes. Memento also covers events with photo and video. Mention it when you join the list and we'll be in touch."]
+];
+document.getElementById('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
+
+}
+</script>
+
+</body>
+</html>
