@@ -98,7 +98,10 @@ header .btn{min-height:42px;padding:0 20px;font-size:15px}
 .p{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:30px;display:flex;flex-direction:column}
 .p.hi{border:2px solid var(--green2)}
 .p .tag{font-size:13px;font-weight:600;color:var(--green2);margin-bottom:6px;min-height:20px}
+.p .price{font-family:"Cormorant Garamond",serif;font-size:40px;font-weight:600;line-height:1;margin:2px 0 10px;color:var(--ink)}
+.p .price small{display:block;font-family:Inter,sans-serif;font-size:13px;font-weight:500;color:var(--soft);margin-bottom:4px}
 .p .sub{color:var(--soft);margin-bottom:18px}
+.p .upd{display:inline-block;margin-top:8px;color:var(--green2);font-weight:500}
 .p ul{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:9px}
 .p li{padding-left:26px;position:relative;font-size:15.5px}
 .p li::before{content:"";position:absolute;left:2px;top:7px;width:12px;height:7px;border-left:2px solid var(--green2);border-bottom:2px solid var(--green2);transform:rotate(-45deg)}
@@ -210,7 +213,7 @@ footer .logo{color:#fff;font-size:24px;margin:0}
   <div>
     <div class="kick">A living legacy</div>
     <h2>Not a one-time video. A story that keeps growing.</h2>
-    <p class="lead">Lives keep unfolding. Every 5 to 8 years, families can return for an update session, for a small fee, and we add it to the same film as a new chapter.</p>
+    <p class="lead">Lives keep unfolding. Every 5 to 8 years, families can return for an update session, starting at $250, and we add it to the same film as a new chapter.</p>
     <div class="tl">
       <div><b>The first film</b><span>Their life story, in their own voice</span></div>
       <div><b>5 to 8 years later</b><span>New milestones, grandchildren and reflections</span></div>
@@ -224,7 +227,7 @@ footer .logo{color:#fff;font-size:24px;margin:0}
   <h2>Choose how you'd like to preserve their story</h2>
   <p class="lead">Every package includes a consultation, guided questions, professional filming and a finished film your family owns.</p>
   <div class="pk" id="pk"></div>
-  <p class="note">Founder's pricing will be shared first with families on the interest list.</p>
+  <p class="note">Our first 10 founding families receive 50% off any package.</p>
 </div></section>
 
 <section class="band found" id="founding">
@@ -232,13 +235,13 @@ footer .logo{color:#fff;font-size:24px;margin:0}
   <div class="in">
     <div>
       <div class="kick" style="color:#f0907f">Founding families</div>
-      <h2>Be one of the first families we film</h2>
+      <h2>Be one of our first 10 families, at 50% off</h2>
       <p class="lead">We're inviting a small number of families to help shape the very first Memento experiences.</p>
       <a class="btn light" href="#join">Reserve my spot</a>
     </div>
     <ul class="perks">
       <li>Early access before bookings open to everyone</li>
-      <li>Founder's pricing</li>
+      <li>50% off any package for the first 10 families</li>
       <li>A voice in shaping the interview experience</li>
       <li>Exclusive updates as Memento grows</li>
     </ul>
@@ -278,11 +281,11 @@ const wall=[
 document.getElementById('wall').innerHTML=wall.map(p=>`<figure class="ph${p.old?' old':''}"><div class="fr"><img src="${p.s}" alt="${p.a}" loading="lazy"></div><figcaption><b>${p.t}</b><span>${p.y}</span></figcaption></figure>`).join('');
 
 const pk=[
- {n:"Legacy Session",g:"",d:"One loved one, one guided conversation.",i:["Pre-interview consultation","2–3 hour professionally guided interview","Edited legacy film","Full raw footage and digital archive"],f:"Best for a first recording of a parent or grandparent."},
- {n:"Family Legacy Collection",g:"Most complete",d:"Several voices, one family story.",i:["Multiple family members interviewed","Family photos restored and woven in","Voice recordings and messages for the future","Printed keepsake"],f:"Best for couples, siblings or several generations.",hi:1},
- {n:"Generational Story",g:"",d:"A documentary of a life.",i:["Multi-session, documentary-style filming","Archival photos and home video","Cinematic edit with music and titles","Family timeline and story archive"],f:"Best for milestone birthdays and anniversaries."}
+ {n:"Legacy Session",pr:"$750",u:"Update sessions every 5–8 years: $250",g:"",d:"One loved one, one guided conversation.",i:["Pre-interview consultation","2–3 hour professionally guided interview","Edited legacy film","Full raw footage and digital archive"],f:"Best for a first recording of a parent or grandparent."},
+ {n:"Family Legacy Collection",pr:"$1,500",u:"Update sessions every 5–8 years, priced to package",g:"Most complete",d:"Several voices, one family story.",i:["Multiple family members interviewed","Family photos restored and woven in","Voice recordings and messages for the future","Printed keepsake"],f:"Best for couples, siblings or several generations.",hi:1},
+ {n:"Generational Story",pr:"$3,000",u:"Update sessions every 5–8 years, priced to package",g:"",d:"A documentary of a life.",i:["Multi-session, documentary-style filming","Archival photos and home video","Cinematic edit with music and titles","Family timeline and story archive"],f:"Best for milestone birthdays and anniversaries."}
 ];
-document.getElementById('pk').innerHTML=pk.map(p=>`<div class="p${p.hi?' hi':''}"><div class="tag">${p.g}</div><h3>${p.n}</h3><div class="sub">${p.d}</div><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul><div class="for">${p.f}</div></div>`).join('');
+document.getElementById('pk').innerHTML=pk.map(p=>`<div class="p${p.hi?' hi':''}"><div class="tag">${p.g}</div><h3>${p.n}</h3><div class="price"><small>Starting at</small> ${p.pr}</div><div class="sub">${p.d}</div><ul>${p.i.map(x=>`<li>${x}</li>`).join('')}</ul><div class="for">${p.f}<br><span class="upd">${p.u}</span></div></div>`).join('');
 
 const qa=[
  ["How long is the interview?","About 2 to 3 hours, with breaks whenever your loved one needs them."],
@@ -290,7 +293,7 @@ const qa=[
  ["Where does the interview happen?","Wherever your loved one feels most at ease. We bring professional lighting and sound to their home, and travel options are available."],
  ["Can multiple family members take part?","Absolutely. Family can sit in, ask a question of their own, or be interviewed together."],
  ["Will we receive the raw footage?","Yes. You receive the edited film and the full interview footage to keep and share."],
- ["What is an update session?","Every 5 to 8 years you can return for a new conversation, for a small fee, and we add it as a new chapter to your family's legacy."],
+ ["What is an update session?","Every 5 to 8 years you can return for a new conversation, and we add it as a new chapter to your family's legacy. Updates start at $250 for a Legacy Session and are priced to match the larger packages."],
  ["Do you also film events?","Yes. Memento also covers events with photo and video. Mention it when you join the list and we'll be in touch."]
 ];
 document.getElementById('qa').innerHTML=qa.map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('');
