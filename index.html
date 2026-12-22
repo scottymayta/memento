@@ -113,6 +113,12 @@ header .btn{min-height:42px;padding:0 20px;font-size:15px}
 .p .for{margin-top:auto;font-size:14.5px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
 @media(max-width:900px){.pk{grid-template-columns:minmax(0,1fr)}}
 
+.gift .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.gc{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--green2);border-radius:8px;padding:clamp(22px,3vw,34px)}
+.gc .gl{font-size:14px;font-weight:600;color:var(--green2);margin-bottom:12px}
+.gc .gm{font-weight:600;margin:14px 0 6px;overflow-wrap:anywhere}
+.gc .gs{color:var(--soft);font-size:15px;margin:0}
+@media(max-width:860px){.gift .in{grid-template-columns:minmax(0,1fr)}}
 .found{position:relative;color:#fff;background:#1b1f1d}
 .found>img{position:absolute;inset:0}
 .found::after{content:"";position:absolute;inset:0;background:#140c0bc7}
@@ -159,7 +165,7 @@ footer .logo{color:#fff;font-size:24px;margin:0}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="mark"><rect width="318" height="216" fill="#bf4438"/><g transform="translate(-12 -6)"><g stroke="#fff" stroke-width="7" stroke-linecap="square" fill="none"><path d="M60 40H258M60 40V164M80 188H282M282 188V60"/></g><g fill="#fff"><circle cx="272" cy="40" r="6"/><circle cx="60" cy="182" r="6"/><circle cx="170" cy="112" r="44"/></g></g></g></defs></svg>
 <header><div class="in">
   <a class="logo" href="#top" aria-label="Memento home"><svg viewBox="0 0 318 216" aria-hidden="true"><use href="#mark"/></svg>memento</a>
-  <nav class="nav"><a href="#uses">Why Memento</a><a href="#story">Our story</a><a href="#how">How it works</a><a href="#packages">Packages</a><a href="#faq">FAQ</a></nav>
+  <nav class="nav"><a href="#uses">Why Memento</a><a href="#story">Our story</a><a href="#how">How it works</a><a href="#packages">Packages</a><a href="#gift">Gifts</a><a href="#faq">FAQ</a></nav>
   <a class="btn" href="#join">Join the list</a>
 </div></header>
 
@@ -244,6 +250,20 @@ footer .logo{color:#fff;font-size:24px;margin:0}
   <p class="lead">Every package includes a consultation, guided questions, professional filming and a finished film your family owns.</p>
   <div class="pk" id="pk"></div>
   <p class="note">Our first 10 founding families receive 50% off any package.</p>
+</div></section>
+
+<section class="band gift alt" id="gift"><div class="in">
+  <div>
+    <div class="kick">Gift certificates</div>
+    <h2>Give the gift of their story</h2>
+    <p class="lead">For a parent's birthday, an anniversary, Mother's Day, Father's Day or the holidays: a gift certificate for any Memento package, presented in a printed card.</p>
+  </div>
+  <div class="gc">
+    <p class="gl">Order by email</p>
+    <a class="btn" href="mailto:mementovideoservice@gmail.com?subject=Memento%20gift%20certificate">Request a gift certificate</a>
+    <p class="gm">mementovideoservice@gmail.com</p>
+    <p class="gs">Tell us the package, who it's for and when you need it. We'll reply with payment details and send the certificate.</p>
+  </div>
 </div></section>
 
 <section class="band found" id="founding">
